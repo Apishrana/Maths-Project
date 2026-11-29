@@ -187,7 +187,204 @@ class TaylorApproximation(Scene):
 
         self.play(FadeOut(title), FadeOut(subtitle))
 
-        
+        # ==========================================
+        # 2. THE HISTORY BEHIND TAYLOR SERIES
+        # ==========================================
+
+        # Scene 1: Introduce Brook Taylor
+
+        history_title = Text("A little history...", font_size=43, color=BLUE).to_edge(
+            UP, buff=0.45
+        )
+
+        self.play(Write(history_title), run_time=1.2)
+
+        # Portrait placeholder
+        portrait_box = RoundedRectangle(
+            corner_radius=0.15, width=3, height=3.7, color=BLUE, stroke_width=3
+        ).shift(LEFT * 3.8 + DOWN * 0.45)
+
+        portrait_text = Text(
+            "PORTRAIT\nPLACEHOLDER", font_size=23, color=GREY_B, line_spacing=0.7
+        ).move_to(portrait_box)
+
+        self.play(Create(portrait_box), run_time=1)
+        self.play(FadeIn(portrait_text), run_time=0.8)
+
+        # Name and details
+        name = Text("Brook Taylor", font_size=39, color=YELLOW).shift(
+            RIGHT * 2 + UP * 0.45
+        )
+
+        dates = Text("1685 – 1731", font_size=27, color=GREY_A).next_to(
+            name, DOWN, buff=0.25
+        )
+
+        description = Text("English mathematician", font_size=25).next_to(
+            dates, DOWN, buff=0.55
+        )
+
+        self.play(Write(name), run_time=1.2)
+        self.play(FadeIn(dates, shift=UP), run_time=0.8)
+        self.play(Write(description), run_time=1.2)
+
+        self.wait(2)
+
+        # Scene 2: The mathematical idea
+
+        idea_title = Text("The big idea", font_size=38, color=GREEN).to_edge(
+            UP, buff=0.5
+        )
+
+        idea = VGroup(
+            Text("Could we recreate a function", font_size=29),
+            Text("using its derivatives at one point?", font_size=29, color=YELLOW),
+        ).arrange(DOWN, buff=0.3)
+
+        self.play(
+            FadeOut(history_title),
+            FadeOut(portrait_box),
+            FadeOut(portrait_text),
+            FadeOut(name),
+            FadeOut(dates),
+            FadeOut(description),
+            run_time=0.8,
+        )
+
+        self.play(Write(idea_title), run_time=1)
+        self.play(
+            LaggedStart(*[FadeIn(line, shift=UP) for line in idea], lag_ratio=0.6),
+            run_time=2,
+        )
+
+        # Reveal derivatives
+        derivative_idea = MathTex(
+            r"f(a),\quad f'(a),\quad f''(a),\quad f'''(a),\ldots", font_size=39
+        ).next_to(idea, DOWN, buff=0.8)
+
+        derivative_idea[0][0:5].set_color(BLUE)
+
+        self.play(Write(derivative_idea), run_time=2)
+        self.wait(2)
+
+        # Scene 3: Historical publication
+
+        self.play(
+            FadeOut(idea_title), FadeOut(idea), FadeOut(derivative_idea), run_time=0.8
+        )
+
+        book_title = Text("The publication", font_size=39, color=YELLOW).to_edge(
+            UP, buff=0.5
+        )
+
+        # Book cover placeholder
+        book_box = RoundedRectangle(
+            corner_radius=0.12, width=3.1, height=3.8, color=GREEN, stroke_width=3
+        ).shift(LEFT * 3.8 + DOWN * 0.45)
+
+        book_placeholder = Text(
+            "BOOK COVER\nPLACEHOLDER", font_size=22, color=GREY_B
+        ).move_to(book_box)
+
+        publication_info = VGroup(
+            Text("1715", font_size=48, color=GREEN),
+            Text(
+                "Methodus Incrementorum\nDirecta et Inversa",
+                font_size=25,
+                line_spacing=0.7,
+            ),
+            Text(
+                "Taylor published his work\ncontaining his famous theorem.",
+                font_size=23,
+                color=GREY_A,
+                line_spacing=0.7,
+            ),
+        ).arrange(DOWN, buff=0.45, aligned_edge=LEFT)
+
+        publication_info.shift(RIGHT * 2.1 + DOWN * 0.2)
+
+        self.play(Write(book_title))
+        self.play(Create(book_box), FadeIn(book_placeholder), run_time=1.2)
+        self.play(Write(publication_info[0]), run_time=1)
+        self.play(FadeIn(publication_info[1], shift=UP), run_time=1.2)
+        self.play(FadeIn(publication_info[2], shift=UP), run_time=1.2)
+
+        self.wait(2)
+
+        # Scene 4: Other mathematicians and timeline
+
+        self.play(
+            FadeOut(book_title),
+            FadeOut(book_box),
+            FadeOut(book_placeholder),
+            FadeOut(publication_info),
+            run_time=0.8,
+        )
+
+        timeline_title = Text(
+            "The idea evolved over time", font_size=37, color=BLUE
+        ).to_edge(UP, buff=0.5)
+
+        timeline = Line(
+            LEFT * 5.5 + DOWN * 0.5,
+            RIGHT * 5.5 + DOWN * 0.5,
+            color=GREY_B,
+            stroke_width=4,
+        )
+
+        self.play(Write(timeline_title))
+        self.play(Create(timeline), run_time=1.5)
+
+        events = [
+            ("1712", "Taylor describes\nan early version"),
+            ("1715", "Taylor publishes\nhis theorem"),
+            ("1772", "Lagrange highlights\nits importance"),
+        ]
+
+        positions = [-4.5, 0, 4.5]
+
+        event_groups = VGroup()
+
+        for (year, event), x in zip(events, positions):
+
+            dot = Dot(point=np.array([x, -0.5, 0]), color=YELLOW, radius=0.11)
+
+            year_text = Text(year, font_size=34, color=YELLOW).next_to(
+                dot, UP, buff=0.35
+            )
+
+            event_text = Text(event, font_size=20, line_spacing=0.7).next_to(
+                dot, DOWN, buff=0.45
+            )
+
+            event_group = VGroup(dot, year_text, event_text)
+            event_groups.add(event_group)
+
+        for event_group in event_groups:
+            self.play(FadeIn(event_group, shift=UP), run_time=1)
+            self.wait(0.7)
+
+        self.wait(2)
+
+        # Scene 5: Transition back to mathematics
+
+        final_history = Text(
+            "And that is how the idea became a tool of calculus.",
+            font_size=29,
+            color=GREEN,
+        ).move_to(ORIGIN)
+
+        self.play(
+            FadeOut(timeline_title),
+            FadeOut(timeline),
+            FadeOut(event_groups),
+            run_time=0.8,
+        )
+
+        self.play(Write(final_history), run_time=2)
+        self.wait(2)
+
+        self.play(FadeOut(final_history), run_time=1)
 
         # ==========================================
         # 2. THE PROBLEM — CINEMATIC INTRO
@@ -418,38 +615,154 @@ class TaylorApproximation(Scene):
         self.play(FadeOut(general_formula), FadeOut(heading))
 
         # ==========================================
-        # 6. EXAMPLE 1: SINE
+        # 6. EXAMPLE 1: EXPONENTIAL + CALCULATION
         # ==========================================
 
-        self.show_example(
-            title_text="Example 1: Sine Function",
-            function_tex=r"f(x)=\sin x",
-            function=lambda x: np.sin(x),
-            x_range=(-4, 4),
-            y_range=(-2, 2),
-            plot_range=(-3.3, 3.3),
-            approximations=[
-                (lambda x: x, r"P_1(x)=x", GREEN),
-                (lambda x: x - x**3 / 6, r"P_3(x)=x-\frac{x^3}{3!}", YELLOW),
-                (
-                    lambda x: x - x**3 / 6 + x**5 / 120,
-                    r"P_5(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}",
-                    GREEN,
-                ),
-                (
-                    lambda x: x - x**3 / 6 + x**5 / 120 - x**7 / 5040,
-                    r"P_7(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}",
-                    YELLOW,
-                ),
-            ],
+        heading = Text(
+            "Example 1: Exponential Function", font_size=38, color=YELLOW
+        ).to_edge(UP, buff=0.4)
+
+        self.play(Write(heading), run_time=1.2)
+
+        # Step 1: Original function
+
+        function_eq = MathTex(r"f(x)=e^x", font_size=42, color=BLUE)
+
+        self.play(Write(function_eq), run_time=1.2)
+        self.wait(0.8)
+
+        # Step 2: Derivatives
+
+        derivatives = VGroup(
+            MathTex(r"f(x)=e^x", font_size=32),
+            MathTex(r"f'(x)=e^x", font_size=32),
+            MathTex(r"f''(x)=e^x", font_size=32),
+            MathTex(r"f'''(x)=e^x", font_size=32),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.25)
+
+        derivatives.move_to(LEFT * 3.1 + DOWN * 0.6)
+
+        derivative_label = Text("Differentiate:", font_size=25, color=GREEN).next_to(
+            derivatives, UP, aligned_edge=LEFT, buff=0.35
         )
 
-        # ==========================================
-        # 7. EXAMPLE 2: EXPONENTIAL
-        # ==========================================
+        self.play(FadeOut(function_eq), FadeIn(derivative_label), run_time=0.7)
+
+        for derivative in derivatives:
+            self.play(Write(derivative), run_time=0.7)
+
+        self.wait(1)
+
+        # Step 3: Evaluate at a = 0
+
+        evaluation = VGroup(
+            MathTex(r"f(0)=1", font_size=34, color=BLUE),
+            MathTex(r"f'(0)=1", font_size=34, color=GREEN),
+            MathTex(r"f''(0)=1", font_size=34, color=YELLOW),
+            MathTex(r"f'''(0)=1", font_size=34, color=RED),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.3)
+
+        evaluation.move_to(RIGHT * 3.2 + DOWN * 0.6)
+
+        evaluation_label = Text("At a = 0:", font_size=25, color=YELLOW).next_to(
+            evaluation, UP, aligned_edge=LEFT, buff=0.35
+        )
+
+        self.play(FadeIn(evaluation_label, shift=UP), run_time=0.8)
+
+        for value in evaluation:
+            self.play(Write(value), run_time=0.7)
+
+        self.wait(1.5)
+
+        # Step 4: Construct Taylor polynomial
+
+        self.play(
+            FadeOut(derivative_label),
+            FadeOut(derivatives),
+            FadeOut(evaluation_label),
+            FadeOut(evaluation),
+            run_time=0.8,
+        )
+
+        formula_heading = Text(
+            "Substitute into Taylor's formula", font_size=30, color=GREEN
+        ).to_edge(UP, buff=1.3)
+
+        formula = MathTex(
+            r"P_3(x)=",
+            r"1",
+            r"+x",
+            r"+\frac{x^2}{2!}",
+            r"+\frac{x^3}{3!}",
+            font_size=43,
+        ).arrange(RIGHT, buff=0.15)
+
+        formula[1].set_color(BLUE)
+        formula[2].set_color(GREEN)
+        formula[3].set_color(YELLOW)
+        formula[4].set_color(RED)
+
+        formula.move_to(ORIGIN)
+
+        self.play(Write(formula_heading))
+        self.play(Write(formula), run_time=2)
+
+        self.wait(1.5)
+
+        # Step 5: Calculate at x = 0.5
+
+        self.play(FadeOut(formula_heading), FadeOut(formula), run_time=0.7)
+
+        calculation_title = Text(
+            "Let's approximate e^0.5", font_size=35, color=YELLOW
+        ).to_edge(UP, buff=1.3)
+
+        calculations = [
+            r"P_3(0.5)=1+0.5+\frac{0.5^2}{2!}+\frac{0.5^3}{3!}",
+            r"=1+0.5+0.125+0.020833",
+            r"=\boxed{1.645833}",
+        ]
+
+        calculation_group = VGroup(
+            *[MathTex(expression, font_size=34) for expression in calculations]
+        ).arrange(DOWN, buff=0.65)
+
+        calculation_group.move_to(ORIGIN)
+
+        self.play(Write(calculation_title))
+        self.play(Write(calculation_group[0]), run_time=2)
+        self.wait(0.8)
+
+        self.play(Write(calculation_group[1]), run_time=1.5)
+        self.wait(0.8)
+
+        self.play(Write(calculation_group[2]), run_time=1.5)
+
+        self.wait(1.5)
+
+        # Compare with actual value
+
+        actual_value = MathTex(
+            r"e^{0.5}\approx1.648721", font_size=36, color=GREEN
+        ).next_to(calculation_group, DOWN, buff=0.7)
+
+        self.play(Write(actual_value), run_time=1.5)
+
+        self.wait(2)
+
+        self.play(
+            FadeOut(heading),
+            FadeOut(calculation_title),
+            FadeOut(calculation_group),
+            FadeOut(actual_value),
+            run_time=1,
+        )
+
+        # Step 6: Graph animation
 
         self.show_example(
-            title_text="Example 2: Exponential Function",
+            title_text="Example 1: Exponential Function",
             function_tex=r"f(x)=e^x",
             function=lambda x: np.exp(x),
             x_range=(-2, 2),
@@ -468,6 +781,33 @@ class TaylorApproximation(Scene):
                     lambda x: sum(x**n / math.factorial(n) for n in range(7)),
                     r"P_6(x)=\sum_{n=0}^{6}\frac{x^n}{n!}",
                     GREEN,
+                ),
+            ],
+        )
+
+        # ==========================================
+        # 7. EXAMPLE 2: SINE
+        # ==========================================
+
+        self.show_example(
+            title_text="Example 2: Sine Function",
+            function_tex=r"f(x)=\sin x",
+            function=lambda x: np.sin(x),
+            x_range=(-4, 4),
+            y_range=(-2, 2),
+            plot_range=(-3.3, 3.3),
+            approximations=[
+                (lambda x: x, r"P_1(x)=x", GREEN),
+                (lambda x: x - x**3 / 6, r"P_3(x)=x-\frac{x^3}{3!}", YELLOW),
+                (
+                    lambda x: x - x**3 / 6 + x**5 / 120,
+                    r"P_5(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}",
+                    GREEN,
+                ),
+                (
+                    lambda x: x - x**3 / 6 + x**5 / 120 - x**7 / 5040,
+                    r"P_7(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}",
+                    YELLOW,
                 ),
             ],
         )
