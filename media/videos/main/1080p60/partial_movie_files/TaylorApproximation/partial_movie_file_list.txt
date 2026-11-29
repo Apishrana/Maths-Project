@@ -1,0 +1,13 @@
+# This file records the segment order used by Manim.
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/64c439b7c3d2045ff081aa4d28513662bac7df9705aa387ca422170b38792851.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/92e07c8aeaa34deaadb42d67a8f64cda6e030447eb79b9196eca1da0f7ca6e56.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/00ec9aec11bb2939dfe33d794f5ca9e57975034f0c12497b06ed0b6e6ab476fd.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/4073e67d42c60d9957a3e3475ef2ee288a7da09fa92f3d6fb4c1dc5857f0b416.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/4b9370da2c0999208951f788873ce88f3c63474f586291f80a93c6c876a048c7.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/df9c4a7902d8084246dabfa02f7206c2e34ef7fedbca5adfc7e0ca8527ba5d07.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/db686d8955b6757efea86468abfbed632de7ee205ab3bfed4216f058657c8f3d.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/ce4480d522471e9942110b69f4bd6df0d467b58211eca3d48209122b4784b754.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/ce4af852b4102e010fe0f3a9ffdf6d41b3ca5d5ab541fba0b4c24cdbd68d4772.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/da946ecd6fc86e0e9d78e90789b1d3da6d5148a8bb5b8d286e55615832dfaaac.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/638e77156bb23cc441b09f960204540ba8168b5f637314e0054cf43cc6df6e66.mp4'
+file 'file:/Users/apishrana/Desktop/maths/media/videos/main/1080p60/partial_movie_files/TaylorApproximation/6199d574806c6cb56f3df13f87b7beee842613b64486c576ad002836d9989c5e.mp4'
