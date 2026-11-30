@@ -199,17 +199,12 @@ class TaylorApproximation(Scene):
 
         self.play(Write(history_title), run_time=1.2)
 
-        # Portrait placeholder
-        portrait_box = RoundedRectangle(
-            corner_radius=0.15, width=3, height=3.7, color=BLUE, stroke_width=3
-        ).shift(LEFT * 3.8 + DOWN * 0.45)
+        # Brook Taylor portrait
+        brook_image = ImageMobject("assets/Brook.png")
+        brook_image.scale_to_fit_height(4.5)
+        brook_image.move_to(LEFT * 3.5 + DOWN * 0.2)
 
-        portrait_text = Text(
-            "PORTRAIT\nPLACEHOLDER", font_size=23, color=GREY_B, line_spacing=0.7
-        ).move_to(portrait_box)
-
-        self.play(Create(portrait_box), run_time=1)
-        self.play(FadeIn(portrait_text), run_time=0.8)
+        self.play(FadeIn(brook_image, scale=0.95), run_time=1.2)
 
         # Name and details
         name = Text("Brook Taylor", font_size=39, color=YELLOW).shift(
@@ -243,8 +238,7 @@ class TaylorApproximation(Scene):
 
         self.play(
             FadeOut(history_title),
-            FadeOut(portrait_box),
-            FadeOut(portrait_text),
+            FadeOut(brook_image),
             FadeOut(name),
             FadeOut(dates),
             FadeOut(description),
@@ -277,14 +271,12 @@ class TaylorApproximation(Scene):
             UP, buff=0.5
         )
 
-        # Book cover placeholder
-        book_box = RoundedRectangle(
-            corner_radius=0.12, width=3.1, height=3.8, color=GREEN, stroke_width=3
-        ).shift(LEFT * 3.8 + DOWN * 0.45)
+        # Methodus book cover 
+        methodus_image = ImageMobject("assets/Methodus.png")
+        methodus_image.scale_to_fit_height(4.5)
+        methodus_image.move_to(LEFT * 3.5 + DOWN * 0.2)
 
-        book_placeholder = Text(
-            "BOOK COVER\nPLACEHOLDER", font_size=22, color=GREY_B
-        ).move_to(book_box)
+        self.play(FadeIn(methodus_image, scale=0.95), run_time=1.2)
 
         publication_info = VGroup(
             Text("1715", font_size=48, color=GREEN),
@@ -304,7 +296,7 @@ class TaylorApproximation(Scene):
         publication_info.shift(RIGHT * 2.1 + DOWN * 0.2)
 
         self.play(Write(book_title))
-        self.play(Create(book_box), FadeIn(book_placeholder), run_time=1.2)
+        self.play(FadeIn(methodus_image), run_time=1.2)
         self.play(Write(publication_info[0]), run_time=1)
         self.play(FadeIn(publication_info[1], shift=UP), run_time=1.2)
         self.play(FadeIn(publication_info[2], shift=UP), run_time=1.2)
@@ -315,8 +307,7 @@ class TaylorApproximation(Scene):
 
         self.play(
             FadeOut(book_title),
-            FadeOut(book_box),
-            FadeOut(book_placeholder),
+            FadeOut(methodus_image),
             FadeOut(publication_info),
             run_time=0.8,
         )
