@@ -1,0 +1,13 @@
+{
+    "python.languageServer": "Pylance",
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingModuleSource": "none",
+        "reportShadowedImports": "none"
+    },
+    "python.analysis.extraPaths": [
+        "",
+        "/Users/apishrana/.vscode/extensions/joedevivo.vscode-circuitpython-0.2.0-darwin-arm64/stubs",
+        "/Users/apishrana/Library/Application Support/Code/User/globalStorage/joedevivo.vscode-circuitpython/bundle/20261202/adafruit-circuitpython-bundle-py-20261202/lib"
+    ],
+    "circuitpython.board.version": null
+}

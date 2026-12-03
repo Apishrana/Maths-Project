@@ -225,17 +225,6 @@ class TaylorApproximation(Scene):
 
         self.wait(2)
 
-        # Scene 2: The mathematical idea
-
-        idea_title = Text("The big idea", font_size=38, color=GREEN).to_edge(
-            UP, buff=0.5
-        )
-
-        idea = VGroup(
-            Text("Could we recreate a function", font_size=29),
-            Text("using its derivatives at one point?", font_size=29, color=YELLOW),
-        ).arrange(DOWN, buff=0.3)
-
         self.play(
             FadeOut(history_title),
             FadeOut(brook_image),
@@ -244,39 +233,20 @@ class TaylorApproximation(Scene):
             FadeOut(description),
             run_time=0.8,
         )
+        # ==========================================
+        # SCENE 2: HISTORICAL PUBLICATION
+        # ==========================================
 
-        self.play(Write(idea_title), run_time=1)
-        self.play(
-            LaggedStart(*[FadeIn(line, shift=UP) for line in idea], lag_ratio=0.6),
-            run_time=2,
-        )
+        book_title = Text(
+            "The publication",
+            font_size=39,
+            color=YELLOW
+        ).to_edge(UP, buff=0.5)
 
-        # Reveal derivatives
-        derivative_idea = MathTex(
-            r"f(a),\quad f'(a),\quad f''(a),\quad f'''(a),\ldots", font_size=39
-        ).next_to(idea, DOWN, buff=0.8)
-
-        derivative_idea[0][0:5].set_color(BLUE)
-
-        self.play(Write(derivative_idea), run_time=2)
-        self.wait(2)
-
-        # Scene 3: Historical publication
-
-        self.play(
-            FadeOut(idea_title), FadeOut(idea), FadeOut(derivative_idea), run_time=0.8
-        )
-
-        book_title = Text("The publication", font_size=39, color=YELLOW).to_edge(
-            UP, buff=0.5
-        )
-
-        # Methodus book cover 
+        # Methodus book cover
         methodus_image = ImageMobject("assets/Methodus.png")
         methodus_image.scale_to_fit_height(4.5)
         methodus_image.move_to(LEFT * 3.5 + DOWN * 0.2)
-
-        self.play(FadeIn(methodus_image, scale=0.95), run_time=1.2)
 
         publication_info = VGroup(
             Text("1715", font_size=48, color=GREEN),
@@ -295,15 +265,33 @@ class TaylorApproximation(Scene):
 
         publication_info.shift(RIGHT * 2.1 + DOWN * 0.2)
 
-        self.play(Write(book_title))
-        self.play(FadeIn(methodus_image), run_time=1.2)
+        self.play(Write(book_title), run_time=1)
+        self.play(FadeIn(methodus_image, scale=0.95), run_time=1.2)
+
         self.play(Write(publication_info[0]), run_time=1)
         self.play(FadeIn(publication_info[1], shift=UP), run_time=1.2)
         self.play(FadeIn(publication_info[2], shift=UP), run_time=1.2)
 
         self.wait(2)
 
-        # Scene 4: Other mathematicians and timeline
+        # ==========================================
+        # SCENE 3: THE MATHEMATICAL IDEA
+        # ==========================================
+
+        idea_title = Text(
+            "The big idea",
+            font_size=38,
+            color=GREEN
+        ).to_edge(UP, buff=0.5)
+
+        idea = VGroup(
+            Text("Could we recreate a function", font_size=29),
+            Text(
+                "using its derivatives at one point?",
+                font_size=29,
+                color=YELLOW
+            ),
+        ).arrange(DOWN, buff=0.3)
 
         self.play(
             FadeOut(book_title),
@@ -311,6 +299,44 @@ class TaylorApproximation(Scene):
             FadeOut(publication_info),
             run_time=0.8,
         )
+
+        self.play(Write(idea_title), run_time=1)
+
+        self.play(
+            LaggedStart(
+                *[FadeIn(line, shift=UP) for line in idea],
+                lag_ratio=0.6
+            ),
+            run_time=2,
+        )
+
+        # Reveal derivatives
+        derivative_idea = MathTex(
+            r"f(a),\quad f'(a),\quad f''(a),\quad f'''(a),\ldots",
+            font_size=39
+        ).next_to(idea, DOWN, buff=0.8)
+
+        derivative_idea[0][0:5].set_color(BLUE)
+
+        self.play(Write(derivative_idea), run_time=2)
+        self.wait(2)
+
+        # Clear mathematical idea
+        self.play(
+            FadeOut(idea_title),
+            FadeOut(idea),
+            FadeOut(derivative_idea),
+            run_time=0.8,
+        )
+
+        # Scene 4: Other mathematicians and timeline
+
+        # self.play(
+        #     FadeOut(book_title),
+        #     FadeOut(methodus_image),
+        #     FadeOut(publication_info),
+        #     run_time=0.8,
+        # )
 
         timeline_title = Text(
             "The idea evolved over time", font_size=37, color=BLUE
